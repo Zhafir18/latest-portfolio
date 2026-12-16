@@ -456,11 +456,36 @@ onUnmounted(() => { ctx?.revert() })
   .stack-categories { grid-template-columns: 1fr; gap: 2rem; }
 }
 
+@media (max-width: 640px) {
+  .meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .meta-value { text-align: left; }
+  .entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .stack-row {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+  }
+  .row-name { min-width: 0; }
+  .row-role {
+    width: 100%;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .row-proficiency { margin-left: auto; }
+}
+
 @media (max-width: 480px) {
   .page-header { padding: 6rem 1.25rem 2.5rem; }
   .page-section { padding: 2.5rem 1.25rem 3rem; }
   .entry-head { flex-direction: column; gap: 0.25rem; }
-  .stack-row { flex-wrap: wrap; gap: 0.4rem 0.8rem; }
+  .stack-row { flex-wrap: wrap; gap: 0.5rem 1rem; }
   .row-role { width: 100%; order: 3; }
 }
 

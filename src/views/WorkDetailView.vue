@@ -376,10 +376,16 @@ a.pnav-item:hover { background: var(--surface); }
   .pnav-item { padding: 2rem 1.75rem; }
 }
 
+@media (max-width: 640px) {
+  .detail-meta { gap: 1.5rem 2rem; }
+  .page-title { font-size: clamp(34px, 10vw, 64px); }
+}
+
 @media (max-width: 480px) {
   .page-header { padding: 6rem 1.25rem 3rem; }
   .page-section { padding: 3rem 1.25rem; }
   .detail-block { padding: 1.5rem 1.25rem; }
   .pnav-item { padding: 1.5rem 1.25rem; }
+  .pnav-title { font-size: 1.05rem; }
 }
 </style>

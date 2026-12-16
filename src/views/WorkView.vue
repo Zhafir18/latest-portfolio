@@ -321,9 +321,20 @@ main { min-height: 100svh; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (max-width: 640px) {
+  .page-header { padding: 6.5rem 1.5rem 3.5rem; }
+  .page-section { padding: 3rem 1.5rem; }
+  .card-body { padding: 1.75rem 1.5rem; }
+  .card-bg-num { font-size: 6rem; }
+  .card-top { flex-wrap: wrap; gap: 0.5rem; }
+  .card-top-right { flex-wrap: wrap; justify-content: flex-end; }
+}
+
 @media (max-width: 480px) {
   .page-header { padding: 6rem 1.25rem 3rem; }
   .page-section { padding: 3rem 1.25rem; }
   .card-body { padding: 1.75rem 1.25rem; }
+  .card-title { font-size: 1.35rem; }
+  .card-bg-num { font-size: 5rem; }
 }
 </style>

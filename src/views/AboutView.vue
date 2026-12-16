@@ -393,6 +393,12 @@ main { min-height: 100svh; }
   .exp-header, .edu-header { flex-direction: column; gap: 0.5rem; }
 }
 
+@media (max-width: 640px) {
+  .page-title { font-size: clamp(34px, 10vw, 64px); }
+  .exp-header, .edu-header { gap: 0.35rem; }
+  .exp-item, .edu-item { padding: 1.5rem 0; }
+}
+
 @media (max-width: 480px) {
   .page-header { padding: 6rem 1.25rem 3rem; }
   .page-section { padding: 3rem 1.25rem; }

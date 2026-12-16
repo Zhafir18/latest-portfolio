@@ -159,10 +159,13 @@ section {
   color: var(--accent);
   position: relative;
   width: fit-content;
+  max-width: 100%;
 }
 
 .email-text {
   position: relative;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .email-text::after {

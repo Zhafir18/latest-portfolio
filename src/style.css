@@ -45,6 +45,9 @@
 
 html {
   /* scroll-behavior handled by Lenis */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {

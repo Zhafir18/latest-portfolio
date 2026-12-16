@@ -222,6 +222,21 @@ main { min-height: 100svh; }
   .stack-categories { grid-template-columns: 1fr; gap: 3rem; }
 }
 
+@media (max-width: 640px) {
+  .stack-row {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    padding: 0.85rem 0;
+  }
+  .row-name { min-width: 0; }
+  .row-role {
+    width: 100%;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .row-proficiency { margin-left: auto; }
+}
+
 @media (max-width: 480px) {
   .page-header { padding: 6rem 1.25rem 3rem; }
   .page-section { padding: 3rem 1.25rem; }
