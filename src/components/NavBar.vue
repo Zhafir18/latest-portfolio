@@ -46,6 +46,7 @@ onUnmounted(() => {
       <RouterLink to="/work">Work</RouterLink>
       <RouterLink to="/about">About</RouterLink>
       <RouterLink to="/stack">Stack</RouterLink>
+      <RouterLink to="/resume">Resume</RouterLink>
       <button
         class="theme-toggle"
         :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
@@ -113,6 +114,7 @@ onUnmounted(() => {
         <RouterLink to="/work" class="mobile-link" @click="closeMenu">Work</RouterLink>
         <RouterLink to="/about" class="mobile-link" @click="closeMenu">About</RouterLink>
         <RouterLink to="/stack" class="mobile-link" @click="closeMenu">Stack</RouterLink>
+        <RouterLink to="/resume" class="mobile-link" @click="closeMenu">Resume</RouterLink>
         <RouterLink to="/contact" class="mobile-link mobile-cta" @click="closeMenu">Let's talk</RouterLink>
       </nav>
     </div>
