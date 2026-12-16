@@ -119,4 +119,9 @@ onMounted(() => {
   .nf-inner { grid-template-columns: 1fr; gap: 0; }
   .nf-code { font-size: clamp(80px, 22vw, 140px); margin-bottom: 1.5rem; }
 }
+
+@media (max-width: 480px) {
+  .nf-page { padding: 6rem 1.25rem; }
+  .nf-code { font-size: clamp(72px, 24vw, 120px); }
+}
 </style>

@@ -200,10 +200,13 @@ main {
   font-weight: 700;
   font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--accent);
+  max-width: 100%;
 }
 
 .email-text {
   position: relative;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .email-text::after {
@@ -278,6 +281,11 @@ main {
   .page-header { padding: 7rem 1.75rem 4rem; }
   .page-section { padding: 4rem 1.75rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+@media (max-width: 640px) {
+  .contact-block { padding: 1.25rem 0; }
+  .social-link, .cv-download { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {

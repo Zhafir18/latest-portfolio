@@ -54,7 +54,9 @@ function initThree(): () => void {
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setSize(w, h)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  // Mobile GPUs are fill-rate bound — cap the pixel ratio harder there.
+  const isCoarse = window.matchMedia('(pointer: coarse)').matches
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCoarse ? 1.5 : 2))
   renderer.setClearColor(0, 0)
 
   // Resize
@@ -74,7 +76,10 @@ function initThree(): () => void {
     targetX = (e.clientX / window.innerWidth - 0.5) * 0.6
     targetY = (e.clientY / window.innerHeight - 0.5) * 0.4
   }
-  window.addEventListener('mousemove', onMove)
+  // Touch devices have no pointer, so only listen when a real mouse exists.
+  if (!window.matchMedia('(pointer: coarse)').matches) {
+    window.addEventListener('mousemove', onMove)
+  }
 
   let raf: number
   const tick = () => {
@@ -451,11 +456,42 @@ onUnmounted(() => {
   .scroll-hint {
     left: 1.75rem;
   }
+  .hero-name {
+    font-size: clamp(48px, 12vw, 80px);
+  }
+  .hero-bio {
+    max-width: 100%;
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   #hero { padding: 5.5rem 1.25rem 3.5rem; }
-  .hero-name { font-size: clamp(42px, 11.5vw, 68px); }
-  .scroll-hint { left: 1.25rem; }
+  .hero-inner { gap: 1.5rem; }
+  .hero-name {
+    font-size: clamp(40px, 13vw, 64px);
+    margin-bottom: 1.5rem;
+  }
+  .hero-role {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .mono-label { font-size: 0.62rem; letter-spacing: 0.14em; }
+  .hero-bio { font-size: 0.95rem; margin-bottom: 1.75rem; }
+  .hero-cta { gap: 1rem; }
+  .btn-primary, .btn-ghost { padding: 0.75rem 1.4rem; }
+  .canvas-wrap {
+    max-width: 220px;
+    margin-bottom: -0.5rem;
+  }
+  .canvas-tag { font-size: 0.5rem; }
+  /* The hint is absolutely positioned and would overlap the content on short screens */
+  .scroll-hint { display: none; }
+}
+
+@media (max-width: 400px) {
+  #hero { padding: 5rem 1rem 3rem; }
+  .hero-name { font-size: clamp(36px, 12.5vw, 52px); }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .btn-ghost { text-align: center; }
 }
 </style>

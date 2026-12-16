@@ -38,4 +38,9 @@ import { PROFILE } from '../data/index'
   .page-footer { padding: 2rem 1.75rem; }
   .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
 }
+
+@media (max-width: 480px) {
+  .page-footer { padding: 1.75rem 1.25rem; }
+  .footer-copy, .footer-built { font-size: 0.58rem; }
+}
 </style>

@@ -190,7 +190,7 @@ onUnmounted(() => {
               @mouseleave="onRowLeave"
             >
               <span class="wr-num">{{ p.id }}</span>
-              <span class="wr-title">{{ p.title }}</span>
+              <RouterLink :to="`/work/${p.slug}`" class="wr-title">{{ p.title }}</RouterLink>
               <span class="wr-sub">{{ p.subtitle }}</span>
               <span class="wr-tags">{{ p.tags.join(' · ') }}</span>
             </li>
@@ -588,15 +588,19 @@ onUnmounted(() => {
   .wr-tags { display: none; }
   .ticker-wrap { margin: 0 -1.75rem; }
   .work-preview { display: none; }
+  .stats { gap: 1.75rem; }
 }
 
 @media (max-width: 580px) {
   .work-row { grid-template-columns: 2rem 1fr; }
   .wr-sub { display: none; }
+  .contact-ov-heading { font-size: clamp(1.9rem, 8.5vw, 3rem); }
 }
 
 @media (max-width: 480px) {
   .ov-section { padding: 4rem 1.25rem; }
   .ticker-wrap { margin: 0 -1.25rem; }
+  .stats { gap: 1.25rem 1.5rem; }
+  .stat-value { font-size: 1.9rem; }
 }
 </style>

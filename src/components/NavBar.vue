@@ -18,23 +18,37 @@ const onScroll = () => { scrolled.value = lenis.scroll > 60 }
 const toggleMenu = () => {
   menuOpen.value = !menuOpen.value
   document.body.style.overflow = menuOpen.value ? 'hidden' : ''
+  // Lenis drives the scroll, so it has to be stopped explicitly
+  if (menuOpen.value) lenis.stop()
+  else lenis.start()
 }
 
 const closeMenu = () => {
   if (!menuOpen.value) return
   menuOpen.value = false
   document.body.style.overflow = ''
+  lenis.start()
 }
 
 router.afterEach(closeMenu)
 
+// Close the mobile menu when the viewport grows past the mobile breakpoint,
+// otherwise the overlay keeps covering the page after a rotation/resize.
+const desktopQuery = window.matchMedia('(min-width: 769px)')
+const onResize = () => {
+  if (desktopQuery.matches) closeMenu()
+}
+
 onMounted(() => {
   lenis.on('scroll', onScroll)
+  desktopQuery.addEventListener('change', onResize)
   gsap.from(navEl.value, { yPercent: -100, duration: 0.9, ease: 'expo.out', delay: 1.2 })
 })
 onUnmounted(() => {
   lenis.off('scroll', onScroll)
+  desktopQuery.removeEventListener('change', onResize)
   document.body.style.overflow = ''
+  lenis.start()
 })
 </script>
 
@@ -296,9 +310,19 @@ nav.scrolled {
 .overlay-leave-to { opacity: 0; }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
+  .links { gap: 1.5rem; }
+  .links a { font-size: 0.68rem; }
+  .links .cta { padding: 0.45rem 1rem; }
+}
+
+@media (max-width: 768px) {
   nav { padding: 1.25rem 1.5rem; }
   .links { display: none; }
   .mobile-controls { display: flex; }
+}
+
+@media (max-width: 480px) {
+  nav { padding: 1rem 1.25rem; }
 }
 </style>
