@@ -26,10 +26,6 @@ const router = createRouter({
       component: () => import('../views/StackView.vue'),
     },
     {
-      path: '/resume',
-      component: () => import('../views/ResumeView.vue'),
-    },
-    {
       path: '/contact',
       component: () => import('../views/ContactView.vue'),
     },
